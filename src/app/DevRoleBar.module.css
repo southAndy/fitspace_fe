@@ -1,0 +1,48 @@
+.bar {
+  height: 44px;
+  background: var(--color-dark-900);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.dim {
+  color: #475569;
+  font-size: 12px;
+  margin-right: 6px;
+}
+.pill {
+  padding: 4px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  color: #64748b;
+  transition: all 0.15s;
+}
+.pillActive {
+  background: var(--color-accent);
+  color: #fff;
+}
+.pillGreen {
+  background: var(--color-success);
+  color: #fff;
+}
+.pillAmber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbb040;
+}
+.sep {
+  width: 1px;
+  height: 20px;
+  background: var(--color-dark-700);
+  margin: 0 8px;
+}
+.tag {
+  margin-left: auto;
+  color: #334155;
+  font-size: 11px;
+}

@@ -1,0 +1,61 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.title {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-ink);
+}
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.cardHead {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cardTitle {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-ink);
+}
+.cardSub {
+  font-size: 12px;
+  color: var(--color-faint);
+  margin-top: 2px;
+}
+.gridScroll {
+  overflow-x: auto;
+}
+.hourLabel {
+  font-size: 11px;
+  color: var(--color-faint);
+}
+.cell {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  transition: all 0.12s;
+}
+.open {
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  color: var(--color-accent);
+}
+.closed {
+  background: #f3f4f6;
+  border: 1px solid var(--color-border);
+  color: #d1d5db;
+}

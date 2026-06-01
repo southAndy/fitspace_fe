@@ -1,0 +1,24 @@
+.group {
+  display: flex;
+  background: var(--color-border-soft);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  width: fit-content;
+}
+.item {
+  padding: 5px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 400;
+  background: transparent;
+  color: var(--color-muted);
+  transition: all 0.12s;
+}
+.active {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}

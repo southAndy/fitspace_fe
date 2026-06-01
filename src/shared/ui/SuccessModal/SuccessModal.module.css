@@ -1,0 +1,18 @@
+.wrap {
+  text-align: center;
+  padding: 8px 0;
+}
+.emoji {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.title {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.sub {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}

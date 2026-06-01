@@ -1,0 +1,54 @@
+.btn {
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* variants */
+.primary {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+}
+.secondary {
+  background: var(--color-border-soft);
+  color: var(--color-text);
+  border: 1px solid #e2e8f0;
+}
+.danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border: 1px solid #fecaca;
+}
+.ghost {
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+}
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid #a7f3d0;
+}
+
+/* sizes */
+.sm {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+.md {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+.lg {
+  padding: 11px 24px;
+  font-size: 15px;
+}

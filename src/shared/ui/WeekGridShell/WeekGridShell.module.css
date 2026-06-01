@@ -1,0 +1,49 @@
+.grid {
+  display: grid;
+}
+.corner {
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border-soft);
+}
+.headCell {
+  padding: 8px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border-soft);
+}
+.headCell:last-child {
+  border-right: none;
+}
+.timeCell {
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--color-border-soft);
+  border-right: 1px solid var(--color-border);
+  font-size: 11px;
+  color: var(--color-faint);
+}
+.bodyCell {
+  border-bottom: 1px solid var(--color-border-soft);
+  border-right: 1px solid var(--color-border-soft);
+  overflow: hidden;
+}
+
+/* Gapped variant (admin availability uses spaced rounded cells, no inner borders) */
+.gapped {
+  gap: 2px;
+  padding: 8px 12px;
+}
+.gapped .corner,
+.gapped .headCell,
+.gapped .timeCell,
+.gapped .bodyCell {
+  border: none;
+}
+.gapped .headCell {
+  font-size: 12px;
+  color: var(--color-muted);
+  font-weight: 500;
+  padding: 4px 0;
+}

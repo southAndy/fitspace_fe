@@ -1,0 +1,135 @@
+.emoji {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.title {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.sub {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.detail {
+  background: var(--color-canvas);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: #f0f9ff;
+  border-radius: var(--radius-md);
+  border: 1px solid #bae6fd;
+}
+.checkingTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0369a1;
+}
+.checkingSub {
+  font-size: 11px;
+  color: #7dd3fc;
+  margin-top: 1px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.actionsCenter {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Conflict */
+.conflictWrap {
+  text-align: center;
+}
+.conflictIcon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.conflictPulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fef3c7;
+  animation: pulse 1.5s infinite;
+}
+.conflictBolt {
+  font-size: 32px;
+  position: relative;
+}
+.conflictTitle {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: var(--color-ink);
+}
+.conflictSub {
+  color: var(--color-muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.altList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+.altItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border);
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.altItem:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.altLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.altSub {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 1px;
+}
+.altCta {
+  font-size: 12px;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.altEmpty {
+  background: var(--color-canvas);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--color-muted);
+}

@@ -1,0 +1,109 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+.title {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-ink);
+}
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.search {
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  outline: none;
+  width: 200px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--color-faint);
+}
+.tableCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex: 1;
+}
+.row {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr 80px 80px 120px;
+  padding: 11px 16px;
+  align-items: center;
+  gap: 8px;
+}
+.headRow {
+  border-bottom: 1px solid var(--color-border-soft);
+  background: var(--color-canvas);
+  padding: 10px 16px;
+}
+.headCell {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-faint);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.tableBody {
+  overflow: auto;
+  max-height: 400px;
+}
+.tableBody .row {
+  border-bottom: 1px solid #f8fafc;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.rowSelected {
+  background: #f0f9ff;
+}
+.cell {
+  font-size: 13px;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+}
+.cellName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+}
+.cellMuted {
+  font-size: 12px;
+  color: var(--color-faint);
+  display: flex;
+  align-items: center;
+}
+.empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--color-faint);
+  font-size: 14px;
+}
+.actionPanel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.actionText {
+  flex: 1;
+  font-size: 14px;
+  color: var(--color-text);
+}

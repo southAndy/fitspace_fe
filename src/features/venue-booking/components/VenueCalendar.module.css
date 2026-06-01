@@ -1,0 +1,139 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+.venuePicker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.categoryRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.categoryLabel {
+  font-size: 12px;
+  color: var(--color-faint);
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.weekNav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.navBtn {
+  background: var(--color-border-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.navBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.weekRange {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-ink);
+}
+.legend {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-muted);
+}
+.legendSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+.gridScroll {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.dayLabel {
+  font-size: 11px;
+  color: var(--color-faint);
+}
+.dateNum {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: var(--color-ink);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto 0;
+}
+.dateToday {
+  color: #fff;
+  background: var(--color-accent);
+}
+
+.cell {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  transition: background 0.1s;
+}
+.slotLabel {
+  font-size: 10px;
+  font-weight: 600;
+}
+.classTag {
+  font-size: 9px;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+  text-align: center;
+}
+
+.slot_available {
+  background: var(--slot-available-bg);
+  border: 1px solid var(--slot-available-border);
+  color: var(--slot-available-fg);
+}
+.slot_mine {
+  background: var(--slot-mine-bg);
+  border: 1px solid var(--slot-mine-border);
+  color: var(--slot-mine-fg);
+}
+.slot_taken {
+  background: var(--slot-taken-bg);
+  border: 1px solid var(--slot-taken-border);
+  color: var(--slot-taken-fg);
+}
+.past {
+  background: #fafafa;
+}

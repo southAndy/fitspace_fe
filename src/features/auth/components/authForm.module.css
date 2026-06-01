@@ -1,0 +1,145 @@
+.center {
+  text-align: center;
+}
+.icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.iconSm {
+  font-size: 28px;
+  text-align: center;
+}
+.title {
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+.subtitle {
+  color: var(--color-muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.oauthStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.oauthBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.oauthIcon {
+  font-size: 18px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+.dividerText {
+  font-size: 11px;
+  color: var(--color-faint);
+}
+
+.field {
+  margin-bottom: 12px;
+}
+.label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+.input:focus {
+  border-color: var(--color-accent);
+}
+
+.submit {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.submit:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-muted);
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+.agree input {
+  margin-top: 2px;
+  accent-color: var(--color-accent);
+}
+.link {
+  color: var(--color-accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+.footnote {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.dismiss {
+  margin-top: 8px;
+  text-align: center;
+}
+.dismissBtn {
+  background: none;
+  border: none;
+  color: var(--color-faint);
+  font-size: 12px;
+  cursor: pointer;
+}
+.error {
+  font-size: 12px;
+  color: var(--color-danger);
+  margin-bottom: 12px;
+  text-align: center;
+}

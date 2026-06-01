@@ -1,0 +1,91 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.title {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+.dateLabel {
+  font-size: 13px;
+  color: var(--color-faint);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+.cardTitle {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ink);
+  margin-bottom: 16px;
+}
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 80px;
+}
+.bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.barFill {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  transition: height 0.3s;
+}
+.barLabel {
+  font-size: 9px;
+  color: var(--color-faint);
+}
+.listCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.listHead {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border-soft);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+.empty {
+  padding: 20px 18px;
+  color: var(--color-faint);
+  font-size: 14px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #f8fafc;
+}
+.rowBody {
+  flex: 1;
+}
+.rowName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.rowMeta {
+  font-size: 12px;
+  color: var(--color-faint);
+}

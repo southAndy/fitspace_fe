@@ -1,0 +1,24 @@
+.group {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.box {
+  width: 44px;
+  height: 52px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  outline: none;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transition: all 0.15s;
+}
+.filled {
+  border-color: var(--color-accent);
+}
+.error {
+  border-color: var(--color-danger);
+}

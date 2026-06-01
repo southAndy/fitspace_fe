@@ -1,0 +1,151 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.title {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-ink);
+}
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.cardHead {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.cardName {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-ink);
+}
+.coach {
+  font-size: 13px;
+  color: var(--color-faint);
+}
+.typeTag {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+.capacity {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--color-faint);
+}
+.scheduleList {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.noSchedule {
+  padding: 8px 6px;
+  font-size: 13px;
+  color: var(--color-faint);
+}
+.scheduleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+}
+.day {
+  font-size: 13px;
+  color: var(--color-text);
+  width: 60px;
+}
+.hour {
+  font-size: 13px;
+  color: var(--color-text);
+  width: 52px;
+}
+.capCol {
+  flex: 1;
+}
+.capLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 3px;
+  color: var(--color-faint);
+}
+.wait {
+  color: var(--color-warning);
+  font-size: 11px;
+}
+.disableBtn,
+.enableBtn {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+.disableBtn {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.enableBtn {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+.editBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-faint);
+  font-size: 14px;
+  padding: 4px;
+}
+
+.modalTitle {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+.field {
+  margin-bottom: 14px;
+}
+.fieldLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+.fieldBox {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--color-faint);
+  background: var(--color-canvas);
+}
+.modalActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
