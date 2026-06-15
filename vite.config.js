@@ -7,7 +7,7 @@ import { defineConfig, loadEnv } from 'vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   // Dev proxy target — point this at your running backend.
-  const apiTarget = env.VITE_API_PROXY_TARGET || 'http://localhost:8080'
+  const apiTarget = env.VITE_API_PROXY_TARGET || 'http://localhost:3000'
 
   return {
     plugins: [react()],
@@ -18,11 +18,11 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       proxy: {
-        // Frontend calls /api/... → proxied to backend, avoiding CORS in dev.
+        // Frontend calls /api/v1/... → proxied to backend, avoiding CORS in dev.
+        // The backend serves under the same /api/v1 global prefix, so no rewrite.
         '/api': {
           target: apiTarget,
           changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
         },
       },
     },

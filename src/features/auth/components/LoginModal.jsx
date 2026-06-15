@@ -27,7 +27,9 @@ function LoginModal({ context, onClose, onSuccess, onSwitchToRegister }) {
       await login({ email, password })
       onSuccess?.()
     } catch (err) {
-      setError(err.message || '登入失敗，請確認帳號密碼')
+      if (err.status === 401) setError('帳號或密碼錯誤')
+      else if (err.status === 403) setError('Email 尚未驗證，請先完成信箱驗證')
+      else setError(err.message || '登入失敗，請稍後再試')
     } finally {
       setLoading(false)
     }

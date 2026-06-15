@@ -11,15 +11,20 @@ function getDeviceId() {
   return id
 }
 
+const REFRESH_KEY = 'fitspace.refreshToken'
+
 /**
  * Client-side auth state.
  * - accessToken lives in memory only (never localStorage) — XSS hardening.
- *   The refresh token is an httpOnly cookie the browser sends automatically.
- * - `status` drives the initial /auth/me bootstrap gate.
+ * - refreshToken is persisted to localStorage so a page refresh can restore
+ *   the session. Known trade-off: the backend expects it as a Bearer header
+ *   (no httpOnly cookie support yet); rotation + short access TTL mitigate.
+ * - `status` drives the initial /users/me bootstrap gate.
  */
 export const useAuthStore = create((set, get) => ({
   user: null,
   accessToken: null,
+  refreshToken: localStorage.getItem(REFRESH_KEY),
   deviceId: getDeviceId(),
   status: 'loading', // loading | authenticated | guest
 
@@ -28,6 +33,12 @@ export const useAuthStore = create((set, get) => ({
 
   setAccessToken: (accessToken) => set({ accessToken }),
 
+  /** Store a rotated token pair (login / refresh both return one). */
+  setTokens: ({ accessToken, refreshToken }) => {
+    if (refreshToken) localStorage.setItem(REFRESH_KEY, refreshToken)
+    set({ accessToken, refreshToken: refreshToken ?? get().refreshToken })
+  },
+
   setSession: ({ user, accessToken }) =>
     set({ user, accessToken: accessToken ?? get().accessToken, status: 'authenticated' }),
 
@@ -35,5 +46,8 @@ export const useAuthStore = create((set, get) => ({
 
   markGuest: () => set({ status: 'guest' }),
 
-  logout: () => set({ user: null, accessToken: null, status: 'guest' }),
+  logout: () => {
+    localStorage.removeItem(REFRESH_KEY)
+    set({ user: null, accessToken: null, refreshToken: null, status: 'guest' })
+  },
 }))

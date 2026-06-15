@@ -70,13 +70,26 @@ function MyBookingsPage() {
               weekDates={weekDates}
               venueSlots={modal.venueSlots}
               onConfirm={async ({ date, hour }) => {
-                await modifyBooking(modal.booking.id, {
-                  venueId: modal.booking.venueId,
-                  newDate: date,
-                  newHour: hour,
-                })
-                await reload()
-                setModal({ type: 'success', title: '修改成功！', subtitle: '已更新您的預約時段' })
+                try {
+                  await modifyBooking(modal.booking.id, {
+                    venueId: modal.booking.venueId,
+                    newDate: date,
+                    newHour: hour,
+                  })
+                  await reload()
+                  setModal({ type: 'success', title: '修改成功！', subtitle: '已更新您的預約時段' })
+                } catch (err) {
+                  await reload()
+                  // modify = cancel + re-book（後端無改期 API）。重訂失敗時原時段已釋出。
+                  setModal({
+                    type: 'success',
+                    emoji: '⚠️',
+                    title: err.rebookFailed ? '原預約已取消，但新時段預約失敗' : '修改失敗',
+                    subtitle: err.rebookFailed
+                      ? '新時段可能剛被搶走，請重新選擇時段預約'
+                      : err.message,
+                  })
+                }
               }}
               onClose={() => setModal(null)}
             />
@@ -127,6 +140,7 @@ function MyBookingsPage() {
             <SuccessModal
               title={modal.title}
               subtitle={modal.subtitle}
+              emoji={modal.emoji}
               onClose={() => setModal(null)}
             />
           )}

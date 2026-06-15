@@ -50,27 +50,21 @@ export function useVenueBoard({ loggedIn, myVenueBookings = [], schedules = [], 
     }
   }, [])
 
-  // Load every venue's slots for the visible week (enables mine overlay +
-  // cross-venue conflict alternatives, like the prototype's global slot map).
+  // Load the selected venue's slots for the visible week. (The real backend
+  // serves slots per venue+date and rate-limits at 60 req/min, so fetching
+  // every venue's week — venues × 7 calls — would trip 429. Trade-off:
+  // conflict alternatives are same-venue only.)
   const reloadSlots = useCallback(async () => {
-    if (venues.length === 0) return
+    if (!selectedVenueId) return
     const ws = formatISODate(weekStart)
-    const results = await Promise.all(
-      venues.map((v) =>
-        getVenueSlots(v.id, ws)
-          .then((slots) => ({ v, slots }))
-          .catch(() => ({ v, slots: [] }))
-      )
-    )
+    const slots = await getVenueSlots(selectedVenueId, ws).catch(() => [])
     const map = {}
-    results.forEach(({ v, slots }) => {
-      slots.forEach((s) => {
-        map[slotKey(v.id, s.date, s.hour)] = s.status
-      })
+    slots.forEach((s) => {
+      map[slotKey(selectedVenueId, s.date, s.hour)] = s.status
     })
     setServerSlots(map)
     setOptimistic({})
-  }, [venues, weekStart])
+  }, [selectedVenueId, weekStart])
 
   useEffect(() => {
     reloadSlots()

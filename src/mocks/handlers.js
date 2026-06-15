@@ -4,34 +4,15 @@ import * as db from './db'
 
 import { BOOKING_HOURS } from '@/shared/lib/date'
 
-const API = '/api'
-const memberUser = { id: 'u-self', nickname: '張小明', email: 'me@fitspace.test', role: 'member' }
+const API = '/api/v1'
 
+// Auth / venues / bookings are now served by the real backend (mixed mode:
+// MSW starts with onUnhandledRequest 'bypass', so those requests pass through
+// to the Vite proxy). Only features the backend doesn't cover yet stay mocked:
+// classes (enroll/waitlist) and the whole admin area.
 export const handlers = [
-  // ── Auth ───────────────────────────────────────────────────
-  http.post(`${API}/auth/login`, async ({ request }) => {
-    const body = await request.json()
-    const role = body.email?.startsWith('admin') ? 'admin' : 'member'
-    return HttpResponse.json({ accessToken: 'mock-access', user: { ...memberUser, role } })
-  }),
-  http.post(`${API}/auth/register`, () => HttpResponse.json({ message: 'code sent' })),
-  http.post(`${API}/auth/verify-email`, () =>
-    HttpResponse.json({ accessToken: 'mock-access', user: memberUser })
-  ),
-  http.post(`${API}/auth/resend-code`, () => new HttpResponse(null, { status: 204 })),
-  // Default: no session → guest (so the public/guest view shows on first load).
-  http.get(`${API}/auth/me`, () => new HttpResponse(null, { status: 401 })),
-  http.post(`${API}/auth/refresh`, () => new HttpResponse(null, { status: 401 })),
-  http.post(`${API}/auth/logout`, () => new HttpResponse(null, { status: 204 })),
-
-  // ── Venues & slots ─────────────────────────────────────────
-  http.get(`${API}/venues`, () => HttpResponse.json(db.venues)),
-  http.get(`${API}/venues/:id/slots`, ({ params, request }) => {
-    const weekStart = new URL(request.url).searchParams.get('weekStart')
-    return HttpResponse.json(db.venueWeekSlots(params.id, weekStart))
-  }),
-
-  http.get(`${API}/me/bookings`, () => {
+  // ── My class bookings (the venue half comes from the real backend) ──
+  http.get(`${API}/me/class-bookings`, () => {
     const classBookings = db.schedules
       .filter((s) => s.myStatus)
       .map((s) => ({
@@ -42,32 +23,7 @@ export const handlers = [
         myStatus: s.myStatus,
         myWaitPos: s.myWaitPos,
       }))
-    return HttpResponse.json({ venue: db.myVenueBookings, class: classBookings })
-  }),
-
-  http.post(`${API}/bookings`, async ({ request }) => {
-    const { venueId, date, hour } = await request.json()
-    // 25% simulated race condition → 409 (matches the prototype's conflict UX).
-    if (Math.random() < 0.25) {
-      return HttpResponse.json({ code: 'CONFLICT', message: '時段已被預約' }, { status: 409 })
-    }
-    const booking = { id: db.nextBookingId(), venueId, date, hour }
-    db.myVenueBookings.push(booking)
-    return HttpResponse.json({ booking }, { status: 201 })
-  }),
-  http.delete(`${API}/bookings/:id`, ({ params }) => {
-    const i = db.myVenueBookings.findIndex((b) => b.id === params.id)
-    if (i >= 0) db.myVenueBookings.splice(i, 1)
-    return new HttpResponse(null, { status: 204 })
-  }),
-  http.patch(`${API}/bookings/:id`, async ({ params, request }) => {
-    const { newDate, newHour } = await request.json()
-    const b = db.myVenueBookings.find((x) => x.id === params.id)
-    if (b) {
-      b.date = newDate
-      b.hour = newHour
-    }
-    return HttpResponse.json({ booking: b })
+    return HttpResponse.json(classBookings)
   }),
 
   // ── Classes ────────────────────────────────────────────────

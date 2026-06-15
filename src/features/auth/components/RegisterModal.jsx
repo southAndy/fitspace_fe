@@ -10,7 +10,13 @@ import { CodeInput, Spinner, StepIndicator } from '@/shared/ui'
 
 function RegisterModal({ onClose, onSuccess, onSwitchToLogin }) {
   const [step, setStep] = useState(1)
-  const [form, setForm] = useState({ nickname: '', email: '', password: '', agree: false })
+  const [form, setForm] = useState({
+    nickname: '',
+    email: '',
+    password: '',
+    passwordConfirm: '',
+    agree: false,
+  })
   const [code, setCode] = useState(['', '', '', '', '', ''])
   const [countdown, setCountdown] = useState(60)
   const [codeError, setCodeError] = useState(false)
@@ -24,10 +30,16 @@ function RegisterModal({ onClose, onSuccess, onSwitchToLogin }) {
     return () => clearTimeout(t)
   }, [step, countdown])
 
+  const passwordMismatch = form.passwordConfirm.length > 0 && form.password !== form.passwordConfirm
+
   const canProceedStep1 =
-    form.nickname.trim() &&
+    form.nickname.trim().length >= 2 && // 後端 name: 2–50
+    form.nickname.trim().length <= 50 &&
     /\S+@\S+\.\S+/.test(form.email) &&
+    form.password.length >= 8 && // 後端 password: 8–72
+    form.password.length <= 72 &&
     passwordScore(form.password) >= 2 &&
+    form.password === form.passwordConfirm &&
     form.agree
 
   const goToVerify = async () => {
@@ -49,7 +61,9 @@ function RegisterModal({ onClose, onSuccess, onSwitchToLogin }) {
     setVerifying(true)
     setCodeError(false)
     try {
-      await verifyEmail({ email: form.email, code: codeStr })
+      // Pass the password so authApi can auto-login after verification
+      // (the backend's verify endpoint doesn't issue tokens).
+      await verifyEmail({ email: form.email, code: codeStr, password: form.password })
       setStep(3)
     } catch {
       setCodeError(true)
@@ -132,6 +146,20 @@ function RegisterModal({ onClose, onSuccess, onSwitchToLogin }) {
             onChange={(e) => setForm({ ...form, password: e.target.value })}
           />
           <PasswordStrength password={form.password} />
+        </div>
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="reg-pw-confirm">
+            確認密碼
+          </label>
+          <input
+            id="reg-pw-confirm"
+            type="password"
+            className={styles.input}
+            placeholder="再次輸入密碼"
+            value={form.passwordConfirm}
+            onChange={(e) => setForm({ ...form, passwordConfirm: e.target.value })}
+          />
+          {passwordMismatch && <div className={styles.error}>兩次輸入的密碼不一致</div>}
         </div>
 
         <label className={styles.agree}>
