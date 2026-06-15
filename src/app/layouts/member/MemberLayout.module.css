@@ -102,6 +102,63 @@
   color: var(--color-faint);
   margin-top: 2px;
 }
+/* Avatar / user menu */
+.avatarBtn {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+}
+.menuPanel {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  width: 220px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  z-index: 100;
+}
+.menuHead {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.menuName {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-ink);
+}
+.menuEmail {
+  font-size: 11px;
+  color: var(--color-faint);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menuItem {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.menuItem:hover {
+  background: var(--color-bg-soft, #f8fafc);
+}
+.menuItemDanger {
+  color: #dc2626;
+  border-top: 1px solid var(--color-border-soft);
+}
+
 .authBtns {
   display: flex;
   gap: 8px;

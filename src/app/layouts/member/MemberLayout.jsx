@@ -20,12 +20,12 @@ function MemberLayout() {
   const user = useAuthStore((s) => s.user)
   const loggedIn = !!user
   const openModal = useUiStore((s) => s.openModal)
-  const setNotifOpen = useUiStore((s) => s.setNotifOpen)
+  const closeMenus = useUiStore((s) => s.closeMenus)
   const { forcedOffline, multiDevice } = useDevSettingsStore()
   const isOffline = useOnlineStatus(forcedOffline)
 
   return (
-    <div className={styles.app} onClick={() => setNotifOpen(false)}>
+    <div className={styles.app} onClick={closeMenus}>
       <MemberTopNav multiDevice={multiDevice} />
       {isOffline && <OfflineBanner />}
       {!loggedIn && (

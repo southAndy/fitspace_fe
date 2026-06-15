@@ -11,7 +11,16 @@ export const useUiStore = create((set) => ({
   openModal: (modal) => set({ modal }),
   closeModal: () => set({ modal: null }),
 
+  // Top-nav dropdowns: notifications + the user/avatar menu. Only one may be
+  // open at a time — opening one closes the other.
   notifOpen: false,
   setNotifOpen: (notifOpen) => set({ notifOpen }),
-  toggleNotif: () => set((s) => ({ notifOpen: !s.notifOpen })),
+  toggleNotif: () => set((s) => ({ notifOpen: !s.notifOpen, menuOpen: false })),
+
+  menuOpen: false,
+  setMenuOpen: (menuOpen) => set({ menuOpen }),
+  toggleMenu: () => set((s) => ({ menuOpen: !s.menuOpen, notifOpen: false })),
+
+  /** Close every top-nav dropdown (used by the outside-click handler). */
+  closeMenus: () => set({ notifOpen: false, menuOpen: false }),
 }))

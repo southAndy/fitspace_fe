@@ -1,5 +1,8 @@
+import { useNavigate } from 'react-router-dom'
+
 import styles from './MemberLayout.module.css'
 
+import { logout } from '@/features/auth/api/authApi'
 import { Avatar } from '@/shared/ui'
 import { useAuthStore } from '@/stores/authStore'
 import { useUiStore } from '@/stores/uiStore'
@@ -10,12 +13,25 @@ const NOTIFICATIONS = [
 ]
 
 function MemberTopNav({ multiDevice }) {
+  const navigate = useNavigate()
   const user = useAuthStore((s) => s.user)
   const openModal = useUiStore((s) => s.openModal)
   const notifOpen = useUiStore((s) => s.notifOpen)
   const toggleNotif = useUiStore((s) => s.toggleNotif)
+  const menuOpen = useUiStore((s) => s.menuOpen)
+  const toggleMenu = useUiStore((s) => s.toggleMenu)
+  const closeMenus = useUiStore((s) => s.closeMenus)
   const loggedIn = !!user
   const unread = NOTIFICATIONS.filter((n) => !n.read).length
+
+  const handleLogout = async () => {
+    closeMenus()
+    // authApi.logout() revokes the server session (best-effort) then clears
+    // local state; status flips to guest and RequireAuth bounces protected
+    // pages, so send the user somewhere public.
+    await logout()
+    navigate('/venues')
+  }
 
   return (
     <div className={styles.topnav}>
@@ -63,9 +79,47 @@ function MemberTopNav({ multiDevice }) {
       )}
 
       {loggedIn ? (
-        <Avatar size={36} variant="gradient">
-          {user.nickname?.[0] || '我'}
-        </Avatar>
+        <div style={{ position: 'relative' }}>
+          <button
+            type="button"
+            className={styles.avatarBtn}
+            onClick={(e) => {
+              e.stopPropagation()
+              toggleMenu()
+            }}
+            aria-label="會員選單"
+            aria-expanded={menuOpen}
+          >
+            <Avatar size={36} variant="gradient">
+              {user.nickname?.[0] || '我'}
+            </Avatar>
+          </button>
+          {menuOpen && (
+            <div className={styles.menuPanel} onClick={(e) => e.stopPropagation()}>
+              <div className={styles.menuHead}>
+                <div className={styles.menuName}>{user.nickname || '會員'}</div>
+                {user.email && <div className={styles.menuEmail}>{user.email}</div>}
+              </div>
+              <button
+                type="button"
+                className={styles.menuItem}
+                onClick={() => {
+                  closeMenus()
+                  navigate('/my-bookings')
+                }}
+              >
+                我的預約
+              </button>
+              <button
+                type="button"
+                className={`${styles.menuItem} ${styles.menuItemDanger}`}
+                onClick={handleLogout}
+              >
+                登出
+              </button>
+            </div>
+          )}
+        </div>
       ) : (
         <div className={styles.authBtns}>
           <button
