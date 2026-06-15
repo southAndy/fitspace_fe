@@ -24,15 +24,18 @@ function MemberSidebar() {
           className={({ isActive }) => `${styles.navItem} ${isActive ? styles.navActive : ''}`}
         >
           <span className={styles.navIcon}>{item.icon}</span>
-          {item.label}
+          <span className={styles.navLabel}>{item.label}</span>
         </NavLink>
       ))}
-      <div style={{ flex: 1 }} />
-      {loggedIn ? (
-        <div className={styles.userName}>{user.nickname || '會員'}</div>
-      ) : (
-        <div className={styles.loginHint}>💡 登入後可查看「我的預約」、收到候補與課前提醒</div>
-      )}
+      {/* Desktop-only sidebar footer; hidden when the sidebar becomes a
+          bottom tab bar on mobile. */}
+      <div className={styles.sidebarFooter}>
+        {loggedIn ? (
+          <div className={styles.userName}>{user.nickname || '會員'}</div>
+        ) : (
+          <div className={styles.loginHint}>💡 登入後可查看「我的預約」、收到候補與課前提醒</div>
+        )}
+      </div>
     </div>
   )
 }

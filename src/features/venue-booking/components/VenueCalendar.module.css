@@ -137,3 +137,28 @@
 .past {
   background: #fafafa;
 }
+
+/* ── Mobile (≤640px) ─────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Week nav + legend share one cramped row on desktop; let the legend wrap
+     to its own full-width line on small screens. */
+  .weekNav {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .weekRange {
+    font-size: 14px;
+  }
+  .legend {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  /* The grid keeps its 600px min-width and scrolls horizontally inside
+     .gridScroll; cap the scroll area height so it doesn't dominate the
+     viewport above the bottom tab bar. */
+  .gridScroll {
+    flex: none;
+    max-height: 60vh;
+  }
+}

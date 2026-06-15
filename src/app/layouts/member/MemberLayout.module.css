@@ -214,6 +214,10 @@
 .navIcon {
   font-size: 16px;
 }
+/* Pushes the footer (user name / login hint) to the bottom of the sidebar. */
+.sidebarFooter {
+  margin-top: auto;
+}
 .userName {
   padding: 8px 12px;
   font-size: 12px;
@@ -226,4 +230,53 @@
   font-size: 12px;
   color: var(--color-muted);
   line-height: 1.5;
+}
+
+/* ── Mobile (≤640px): left sidebar → bottom tab bar ──────────────────────── */
+@media (max-width: 640px) {
+  .topnav {
+    padding: 0 16px;
+  }
+  .main {
+    padding: 16px;
+    /* Clear the fixed bottom tab bar (+ iOS home indicator). */
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    flex-direction: row;
+    gap: 0;
+    padding: 6px 4px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    border-right: none;
+    border-top: 1px solid var(--color-border);
+    box-shadow: var(--shadow-pop);
+    z-index: 60;
+  }
+  .navItem {
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 4px;
+    justify-content: center;
+    text-align: center;
+  }
+  .navIcon {
+    font-size: 20px;
+  }
+  .navLabel {
+    font-size: 11px;
+  }
+  /* The soft pill looks heavy in a tab bar — accent colour alone marks active. */
+  .navActive {
+    background: none;
+  }
+  .sidebarFooter {
+    display: none;
+  }
 }
