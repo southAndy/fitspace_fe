@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://fitspace.andywalking.tw/api/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
