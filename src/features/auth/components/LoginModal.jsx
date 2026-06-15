@@ -41,6 +41,7 @@ function LoginModal({ context, onClose, onSuccess, onSwitchToRegister }) {
       <div className={styles.title}>登入 FitSpace</div>
       <div className={styles.subtitle}>{CONTEXT_MSG[context] || '登入 FitSpace'}</div>
 
+      {/* Third-party login hidden until the backend OAuth flow is ready.
       <div className={styles.oauthStack}>
         <button type="button" className={styles.oauthBtn} onClick={onSuccess}>
           <span className={styles.oauthIcon}>🔵</span> 使用 Google 登入
@@ -55,6 +56,7 @@ function LoginModal({ context, onClose, onSuccess, onSwitchToRegister }) {
         <span className={styles.dividerText}>或</span>
         <div className={styles.dividerLine} />
       </div>
+      */}
 
       <form onSubmit={submit}>
         <div className={styles.field}>

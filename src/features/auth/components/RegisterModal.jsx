@@ -93,6 +93,7 @@ function RegisterModal({ onClose, onSuccess, onSwitchToLogin }) {
 
         <StepIndicator step={1} total={3} />
 
+        {/* Third-party register hidden until the backend OAuth flow is ready.
         <div className={styles.oauthStack}>
           <button type="button" className={styles.oauthBtn} onClick={onSuccess}>
             <span className={styles.oauthIcon}>🔵</span> 使用 Google 註冊
@@ -107,6 +108,7 @@ function RegisterModal({ onClose, onSuccess, onSwitchToLogin }) {
           <span className={styles.dividerText}>或使用 Email</span>
           <div className={styles.dividerLine} />
         </div>
+        */}
 
         <div className={styles.field}>
           <label className={styles.label} htmlFor="reg-nick">
